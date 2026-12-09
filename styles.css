@@ -51,6 +51,8 @@ button:disabled { opacity:.45; cursor:not-allowed; }
 .markdown-body th { background:var(--panel-2); }
 .markdown-body code { font:10px "SFMono-Regular",Consolas,monospace; background:var(--panel-2); padding:2px 4px; border-radius:4px; }
 .markdown-body pre { margin:10px 0; border:1px solid var(--border); border-radius:7px; overflow:auto; background:#0d1117; }
+.markdown-body pre.code-block { position:relative; padding-top:25px; }
+.markdown-body pre.code-block::before { content:attr(data-language); position:absolute; top:0; left:0; right:0; padding:4px 10px; color:#9aa6b7; background:#171d27; border-bottom:1px solid #303846; font:700 9px/1.4 Inter,Segoe UI,Arial,sans-serif; letter-spacing:.8px; }
 .markdown-body pre code { display:block; padding:11px; background:transparent; font-size:10px; line-height:1.55; white-space:pre; }
 .markdown-body img { max-width:100%; height:auto; }
 .markdown-body hr { border:0; border-top:1px solid var(--border); margin:15px 0; }

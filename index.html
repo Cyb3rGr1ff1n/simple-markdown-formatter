@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self' https: data: blob:; script-src 'self' https://officeapis.public.onecdn.static.microsoft https://cdn.jsdelivr.net 'unsafe-inline'; style-src 'self' https://cdn.jsdelivr.net 'unsafe-inline'; img-src 'self' https: data: blob:; font-src 'self' https://cdn.jsdelivr.net data:;">
-  <title>Simple Markdown Formatter</title>
+  <title>SOC Markdown Formatter</title>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/highlight.js@11.11.1/styles/github-dark.min.css">
   <link rel="stylesheet" href="./styles.css">
   <script src="https://officeapis.public.onecdn.static.microsoft/1/office.js"></script>
@@ -18,7 +18,7 @@
     <div class="brand">
       <div class="brand-mark">S</div>
       <div>
-        <div class="brand-title">Simple Markdown Formatter</div>
+        <div class="brand-title">SOC Markdown Formatter</div>
         <div class="brand-subtitle">Markdown → OneNote</div>
       </div>
     </div>
@@ -38,8 +38,8 @@
         <div class="editor-tools">
           <select id="sample-select" aria-label="Insert sample">
             <option value="">Insert sample…</option>
-            <option value="kql">KQL query</option>
-            <option value="incident">Meeting note</option>
+            <option value="query">SQL query</option>
+            <option value="notes">Meeting notes</option>
             <option value="mermaid">Mermaid diagram</option>
           </select>
           <button id="clear-btn" class="secondary-button">Clear</button>
@@ -48,7 +48,7 @@
       <textarea id="markdown-input" spellcheck="false" aria-label="Markdown source"></textarea>
       <div class="editor-footer">
         <span id="word-count">0 words · 0 lines</span>
-        <span>GitHub Flavored Markdown by Cyb3rGr1ff1n</span>
+        <span>GitHub Flavored Markdown</span>
       </div>
     </section>
 
