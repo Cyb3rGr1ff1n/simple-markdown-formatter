@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self' https: data: blob:; script-src 'self' https://officeapis.public.onecdn.static.microsoft https://cdn.jsdelivr.net 'unsafe-inline'; style-src 'self' https://cdn.jsdelivr.net 'unsafe-inline'; img-src 'self' https: data: blob:; font-src 'self' https://cdn.jsdelivr.net data:;">
+  <title>SOC Markdown Formatter</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/highlight.js@11.11.1/styles/github-dark.min.css">
+  <link rel="stylesheet" href="./styles.css">
+  <script src="https://officeapis.public.onecdn.static.microsoft/1/office.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/marked@15.0.7/marked.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/highlight.js@11.11.1/lib/common.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/dompurify@3.2.6/dist/purify.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mermaid@11.6.0/dist/mermaid.min.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark">S</div>
+      <div>
+        <div class="brand-title">Simple Markdown Formatter</div>
+        <div class="brand-subtitle">Markdown → OneNote</div>
+      </div>
+    </div>
+    <div class="header-actions">
+      <span id="office-status" class="status-pill">Connecting to OneNote…</span>
+      <button id="theme-toggle" class="icon-button" title="Toggle theme" aria-label="Toggle theme">☼</button>
+    </div>
+  </header>
+
+  <main class="workspace">
+    <section class="editor-panel">
+      <div class="panel-heading">
+        <div>
+          <span class="eyebrow">SOURCE</span>
+          <h1>Markdown editor</h1>
+        </div>
+        <div class="editor-tools">
+          <select id="sample-select" aria-label="Insert sample">
+            <option value="">Insert sample…</option>
+            <option value="kql">KQL query</option>
+            <option value="spl">Splunk SPL</option>
+            <option value="incident">SOC incident note</option>
+            <option value="mermaid">Mermaid diagram</option>
+          </select>
+          <button id="clear-btn" class="secondary-button">Clear</button>
+        </div>
+      </div>
+      <textarea id="markdown-input" spellcheck="false" aria-label="Markdown source"></textarea>
+      <div class="editor-footer">
+        <span id="word-count">0 words · 0 lines</span>
+        <span>GitHub Flavored Markdown</span>
+      </div>
+    </section>
+
+    <section class="preview-panel">
+      <div class="panel-heading">
+        <div>
+          <span class="eyebrow">LIVE OUTPUT</span>
+          <h1>Preview</h1>
+        </div>
+        <span class="preview-label"><span class="live-dot"></span> Live</span>
+      </div>
+      <article id="preview" class="markdown-body"></article>
+    </section>
+  </main>
+
+  <footer class="actionbar">
+    <div class="actionbar-left">
+      <span id="message" role="status">Ready. Write or paste Markdown.</span>
+    </div>
+    <div class="actionbar-buttons">
+      <button id="copy-html-btn" class="secondary-button">Copy HTML</button>
+      <button id="download-md-btn" class="secondary-button">Export .md</button>
+      <button id="insert-btn" class="primary-button" disabled>Insert into OneNote</button>
+    </div>
+  </footer>
+
+  <script src="./app.js"></script>
+</body>
+</html>
